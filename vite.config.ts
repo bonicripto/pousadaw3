@@ -14,5 +14,14 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // GitHub Pages serves the site at https://bonicripto.github.io/pousadaw3/
+    // (static prerender, no server). Base path for router + client assets.
+    router: { basepath: "/pousadaw3" },
+    client: { base: "/pousadaw3/" },
+    // Single route, no loaders/server functions: prerender it to index.html
+    // in the client output and deploy that folder as static files.
+    pages: [{ path: "/", prerender: { enabled: true, autoSubfolderIndex: true } }],
+    prerender: { enabled: true },
   },
+  vite: { base: "/pousadaw3/" },
 });
